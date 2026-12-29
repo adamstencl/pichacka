@@ -46,7 +46,7 @@ jobs:
 
       - name: Projekt z .firebaserc
         run: |
-          PROJEKT=$(node -p "require('./.firebaserc').projects.default")
+          PROJEKT=$(node -p "JSON.parse(require('fs').readFileSync('.firebaserc','utf8')).projects.default")
           case "$PROJEKT" in
             ''|*TODO*|demo-*) echo "::error::V .firebaserc (a config.js) není doplněné ID projektu Firebase: $PROJEKT (docs/NASAZENI.md)"; exit 1 ;;
           esac
