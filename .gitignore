@@ -1,0 +1,23 @@
+# Závislosti
+node_modules/
+
+# Firebase: logy, cache, lokální tajemství emulátoru (pepř) a klíče servisního účtu – NIKDY do gitu
+firebase-debug.log*
+firebase-debug.*.log*
+firestore-debug.log*
+ui-debug.log*
+.firebase/
+*.local
+.secret.local
+*firebase-adminsdk*.json
+.env
+
+# Výstupy testů (snímky obrazovky)
+test/e2e/shots/
+
+# Lokální nastavení Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+
+*.log
+.DS_Store

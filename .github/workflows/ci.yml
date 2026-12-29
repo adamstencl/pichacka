@@ -1,0 +1,68 @@
+name: CI
+
+# Statické kontroly a testy bez tajemství. Běží na každý push a PR do main
+# a volají je i nasazovací workflow (deploy-functions, deploy-rules).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Kontroly a testy serveru
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Syntaxe všech skriptů i vložených do HTML, JSON, soubory sw.js, CACHE, projekt v config.js, manifest, CORS, tajemství
+      - name: Statické kontroly
+        run: node .github/scripts/ci-check.js
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      # Server nad falešnou Firestore v paměti (testy nepotřebují závislosti)
+      - name: Testy serveru
+        run: node --test functions/test/
+
+  emulator:
+    name: Emulátor (více uživatelů, skutečná funkce)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Projekt demo-pichacka: jen emulátor, bez tajemství a bez ostrých dat (pepř pro emulátor vygeneruje run.sh)
+      - name: Firebase CLI
+        run: npm install -g firebase-tools@15.40.0
+
+      - name: Závislosti funkcí
+        run: cd functions && npm ci --no-audit --no-fund
+
+      - name: Scénáře v emulátoru
+        run: bash test/emulator/run.sh
+        env:
+          FIREBASE_BIN: firebase

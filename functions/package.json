@@ -1,0 +1,17 @@
+{
+  "name": "pichacka-functions",
+  "description": "Cloud Functions Píchačky (europe-west1)",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.0.0",
+    "web-push": "^4.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "pichacka-emulator-tests",
+  "description": "Scénáře více uživatelů proti skutečné funkci pichacky ve Firebase emulátoru (projekt demo-pichacka, bez ostrých dat)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bash run.sh"
+  }
+}

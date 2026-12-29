@@ -1,0 +1,9 @@
+{
+  "name": "pichacka-e2e-tests",
+  "description": "Klientské testy Playwright (Playwright globálně, viz README); jsqr a pngjs jen pro dekódování QR v presun.js",
+  "private": true,
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  }
+}
