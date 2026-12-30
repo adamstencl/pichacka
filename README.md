@@ -5,6 +5,7 @@ Docházka pro malé firmy: pípneš telefonem na čip nebo QR kód, čas běží
 - Appka: https://pichacka.app/
 - Správa týmu: https://pichacka.app/sprava/
 - Přehled provozu: https://pichacka.app/provoz/ (jen provozovatel)
+- O aplikaci: https://pichacka.app/o-aplikaci/ (prodejní stránka pro firmy)
 
 ## Struktura
 | Cesta | Co to je |
@@ -13,6 +14,7 @@ Docházka pro malé firmy: pípneš telefonem na čip nebo QR kód, čas běží
 | `config.js` | ID Firebase projektu a adresa funkce (jediné místo) |
 | `sifra.js`, `qrcode.js` | koncové šifrování jmen (WebCrypto), generátor QR |
 | `sprava/`, `provoz/` | stránka správce a přehled provozovatele |
+| `o-aplikaci/` | prodejní stránka „O aplikaci“ (statická, bez skriptů) |
 | `functions/` | Cloud Functions: `pichacky` (API) a `pichackyPripominky` (připomínky) |
 | `firestore.rules`, `firestore.indexes.json`, `firebase.json`, `.firebaserc` | Firebase (klient do databáze nesmí) |
 | `test/emulator/` | scénáře více uživatelů ve Firebase emulátoru |

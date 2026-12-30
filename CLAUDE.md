@@ -26,7 +26,7 @@ Uživatel nechce schvalovat průběžné kroky. Postup: návrh (jen pokud jde o 
 Každá změna souborů appky (`index.html`, `config.js`, `sifra.js`, `qrcode.js`, manifest, ikony, písma, `sw.js`) = bump `CACHE` v `sw.js` (`PRE+'vN'`), CI to hlídá. Změna `manifest.webmanifest` (`id`, `scope`) nebo ikon vyžaduje reinstalaci PWA na telefonech. Nová pole API dělej zpětně kompatibilní (starý telefon s cache proti novému serveru).
 
 ## Architektura a rozhodnutí
-- Stránky: `/` appka (service worker scope `/`), `/sprava/` správa týmu, `/provoz/` přehled provozovatele (ty dvě SW neobsluhuje). Hosting GitHub Pages, push do `main` = nasazení, doména v `CNAME`.
+- Stránky: `/` appka (service worker scope `/`), `/sprava/` správa týmu, `/provoz/` přehled provozovatele, `/o-aplikaci/` prodejní stránka (ty tři SW neobsluhuje). Hosting GitHub Pages, push do `main` = nasazení, doména v `CNAME`.
 - ID Firebase projektu je **jen** v `config.js` (`PROJEKT`) a `.firebaserc` (musí se shodovat). Funkce `pichacky` (HTTP, europe-west1, CORS jen `https://pichacka.app`, localhost jen v emulátoru) a `pichackyPripominky` (cron 15 min, Europe/Prague) v `functions/index.js`, logika v `functions/pichacky.js`.
 - Technické názvy `pichacky` (kolekce, funkce, prefix šifry a HMAC) jsou protokolové konstanty, nepřejmenovávat.
 - **Soukromí od návrhu:** server ukládá jen pseudonym čísla (`p_` + HMAC s pepřem ze Secret Manageru `PICHACKA_PEPR`; chybí-li, 500, nikdy náhradní), jména, telefony a názvy týmů jsou koncově šifrované klíčem týmu (`sifra.js`, klíč jen ve fragmentu pozvánky a v localStorage). Nic osobního se neloguje (logy jen kódy chyb a počty). Klíče VAPID ve Firestore `pichacky/_push` (generuje server).

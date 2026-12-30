@@ -17,7 +17,7 @@ function ok(msg) { okCount++; console.log('  OK    ' + msg); }
 function fail(msg) { errors.push(msg); console.log('  CHYBA ' + msg); }
 function info(msg) { console.log('  INFO  ' + msg); }
 
-const STRANKY = ['index.html', 'sprava/index.html', 'provoz/index.html', '404.html'];
+const STRANKY = ['index.html', 'sprava/index.html', 'provoz/index.html', 'o-aplikaci/index.html', '404.html'];
 const KLIENT_JS = ['sw.js', 'config.js', 'sifra.js', 'qrcode.js'];
 
 // Všechny .js a .mjs v repu mimo node_modules a výstupy testů

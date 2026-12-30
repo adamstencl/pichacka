@@ -1,12 +1,12 @@
 // Píchačka: nejdřív z telefonu (rychlý start i bez signálu), na pozadí se stáhne novější verze.
-// Scope "/". Správa (/sprava/) a provoz (/provoz/) service worker nepoužívají: jejich stránky ani soubory, které načítají,
+// Scope "/". Správa (/sprava/), provoz (/provoz/) a stránka O aplikaci (/o-aplikaci/) service worker nepoužívají: jejich stránky ani soubory, které načítají,
 // se tu neobsluhují (jdou rovnou na síť), ať správce vidí vždy aktuální verzi. Při změně souborů appky zvednout CACHE.
-const PRE='pichacka-', CACHE=PRE+'v1';
+const PRE='pichacka-', CACHE=PRE+'v2';
 const FILES=["./", "config.js", "qrcode.js", "sifra.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   ...["barlow-latin-400", "barlow-latin-ext-400", "barlow-latin-600", "barlow-latin-ext-600", "barlow-latin-700", "barlow-latin-ext-700",
     "barlow-condensed-latin-600", "barlow-condensed-latin-ext-600", "barlow-condensed-latin-700", "barlow-condensed-latin-ext-700"].map(f=>"fonts/"+f+"-normal.woff2")];
 // stránky mimo appku: jejich navigace ani soubory načtené z nich (podle referreru) cache nepoužívají
-const MIMO=/^\/(sprava|provoz)(\/|$)/;
+const MIMO=/^\/(sprava|provoz|o-aplikaci)(\/|$)/;
 const mimo=r=>{try{return MIMO.test(new URL(r.url).pathname)||!!r.referrer&&MIMO.test(new URL(r.referrer).pathname)}catch{return false}};
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'no-cache'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(PRE)&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
